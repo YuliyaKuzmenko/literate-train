@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LinkedIn для рекрутерів — Boolean Edition</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#008ECC;
+  --primary-light:#e6f4fb;
+  --primary-mid:rgba(0,142,204,0.15);
+  --secondary:#FFE241;
+  --secondary-dark:#e6cc00;
+  --onyx:#0E0E2C;
+  --green:#2BB57A;
+  --green-light:#e8f8f1;
+  --orange:#FFB10A;
+  --orange-light:#fff6e0;
+  --red:#E8306A;
+  --red-light:#fde8f1;
+  --slate:#1C1E24;
+  --light-slate:#6E6E77;
+  --dorian:#E7E7E7;
+  --cloud:#F8F8F8;
+  --white:#FFFFFF;
+  --sidebar-w:256px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--cloud);color:var(--slate);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;}
+h1,h2,h3,h4,h5{font-family:'Syne',sans-serif;color:var(--onyx);}
+
+/* ── HEADER ── */
+.header{
+  background:var(--onyx);
+  padding:0 28px;
+  display:flex;align-items:center;justify-content:space-between;
+  height:62px;position:sticky;top:0;z-index:200;
+  box-shadow:0 2px 12px rgba(14,14,44,0.3);
+}
+.logo{display:flex;align-items:center;gap:10px;}
+.logo-icon{width:36px;height:36px;border-radius:9px;background:var(--primary);display:flex;align-items:center;justify-content:center;font-size:18px;}
+.logo-text{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;color:#fff;}
+.logo-sub{font-size:11px;color:rgba(255,255,255,0.45);display:block;}
+.prog-wrap{flex:1;max-width:300px;margin:0 28px;}
+.prog-label{font-size:11px;color:rgba(255,255,255,0.5);margin-bottom:5px;display:flex;justify-content:space-between;}
+.prog-label span:last-child{color:var(--secondary);font-weight:600;}
+.prog-bar{height:5px;background:rgba(255,255,255,0.1);border-radius:99px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--secondary));border-radius:99px;transition:width .5s ease;}
+.hbadge{background:var(--secondary);color:var(--onyx);border-radius:99px;padding:5px 14px;font-size:12px;font-weight:700;font-family:'Syne',sans-serif;}
+
+/* ── LAYOUT ── */
+.layout{display:flex;min-height:calc(100vh - 62px);}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  width:var(--sidebar-w);background:var(--onyx);
+  padding:16px 0;flex-shrink:0;
+  position:sticky;top:62px;height:calc(100vh - 62px);overflow-y:auto;
+}
+.sb-sect{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,0.3);padding:0 16px 8px;margin-top:14px;}
+.sb-item{
+  display:flex;align-items:center;gap:9px;
+  padding:9px 16px;cursor:pointer;
+  border-left:3px solid transparent;
+  transition:all .15s;font-size:13px;color:rgba(255,255,255,0.5);
+}
+.sb-item:hover{background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.85);}
+.sb-item.active{border-left-color:var(--primary);background:rgba(0,142,204,0.15);color:#fff;}
+.sb-item.done{color:rgba(255,255,255,0.3);}
+.sb-item.done .sbn{background:var(--green);color:#fff;}
+.sb-item.active .sbn{background:var(--primary);color:#fff;}
+.sb-item.bool-m::after{content:'★';color:var(--secondary);font-size:9px;margin-left:auto;flex-shrink:0;}
+.sbn{
+  width:22px;height:22px;border-radius:50%;
+  background:rgba(255,255,255,0.1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;flex-shrink:0;
+  font-family:'Syne',sans-serif;transition:all .2s;color:rgba(255,255,255,0.6);
+}
+
+/* ── MAIN ── */
+.main{flex:1;padding:36px 44px;max-width:860px;}
+
+/* ── MODULE HEADER ── */
+.mod-header{margin-bottom:26px;}
+.mod-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--primary-light);color:var(--primary);
+  border-radius:6px;padding:4px 12px;
+  font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:10px;
+}
+.mod-tag.yellow{background:#fffae0;color:#b8880a;}
+.mod-tag.green{background:var(--green-light);color:var(--green);}
+.mod-title{font-size:30px;font-weight:800;line-height:1.2;margin-bottom:8px;color:var(--onyx);}
+.mod-desc{color:var(--light-slate);font-size:15px;line-height:1.75;max-width:580px;}
+
+/* ── CARD ── */
+.card{
+  background:var(--white);border:1px solid var(--dorian);
+  border-radius:14px;padding:24px;margin-bottom:18px;
+  box-shadow:0 1px 4px rgba(14,14,44,0.05);
+}
+.card.blue-card{border-color:rgba(0,142,204,0.25);background:linear-gradient(135deg,var(--primary-light),#fff);}
+.card.yellow-card{border-color:rgba(255,226,65,0.5);background:linear-gradient(135deg,#fffae6,#fff);}
+.card.green-card{border-color:rgba(43,181,122,0.25);background:linear-gradient(135deg,var(--green-light),#fff);}
+.card-title{font-size:16px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px;color:var(--onyx);}
+
+/* ── HIGHLIGHT ── */
+.hl{background:var(--primary-light);border-left:4px solid var(--primary);border-radius:0 8px 8px 0;padding:14px 18px;margin:12px 0;font-size:14.5px;line-height:1.75;color:var(--slate);}
+.hl strong{color:var(--primary);}
+.hl.yellow{background:#fffae0;border-left-color:var(--orange);}
+.hl.yellow strong{color:#b8700a;}
+.hl.green{background:var(--green-light);border-left-color:var(--green);}
+.hl.green strong{color:var(--green);}
+
+/* ── WARN ── */
+.warn{background:var(--orange-light);border:1px solid rgba(255,177,10,0.3);border-radius:10px;padding:13px 16px;margin:12px 0;font-size:13.5px;line-height:1.7;display:flex;gap:10px;color:var(--slate);}
+.warn-ic{flex-shrink:0;}
+
+/* ── STEPS ── */
+.steps{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.steps li{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;background:var(--cloud);border:1px solid var(--dorian);border-radius:10px;font-size:14px;line-height:1.65;color:var(--slate);}
+.snum{min-width:28px;height:28px;border-radius:50%;background:var(--primary);color:#fff;font-weight:800;font-family:'Syne',sans-serif;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;}
+
+/* ── CHECKLIST ── */
+.chk{list-style:none;display:flex;flex-direction:column;gap:8px;margin:8px 0;}
+.chk li{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.65;color:var(--slate);}
+.chk li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0;}
+
+/* ── TABLE ── */
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0;}
+th{background:var(--onyx);color:#fff;padding:10px 14px;text-align:left;font-weight:600;font-family:'Syne',sans-serif;font-size:12px;}
+th:first-child{border-radius:8px 0 0 0;}
+th:last-child{border-radius:0 8px 0 0;}
+td{padding:10px 14px;border-bottom:1px solid var(--dorian);color:var(--slate);}
+tr:hover td{background:var(--cloud);}
+tr:last-child td{border-bottom:none;}
+code{background:var(--cloud);border:1px solid var(--dorian);padding:2px 7px;border-radius:5px;color:var(--primary);font-size:12px;font-family:'JetBrains Mono',monospace;}
+
+/* ── TEMPLATE BOX ── */
+.tpl-box{background:var(--cloud);border:1px solid var(--dorian);border-radius:10px;padding:18px 20px;margin:10px 0;position:relative;}
+.tpl-label{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--primary);font-weight:700;margin-bottom:8px;display:block;}
+.tpl-box p{color:var(--slate);font-size:13.5px;line-height:1.8;}
+.tpl-box em{color:var(--primary);font-style:normal;font-weight:500;}
+.copy-btn{position:absolute;top:14px;right:14px;background:var(--white);border:1px solid var(--dorian);color:var(--light-slate);padding:5px 11px;border-radius:6px;font-size:11px;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;}
+.copy-btn:hover{background:var(--primary);border-color:var(--primary);color:#fff;}
+
+/* ── QUIZ ── */
+.quiz-q{font-size:15px;font-weight:600;margin-bottom:14px;line-height:1.5;color:var(--onyx);}
+.quiz-opts{display:flex;flex-direction:column;gap:8px;}
+.qopt{padding:12px 16px;background:var(--cloud);border:1.5px solid var(--dorian);border-radius:9px;cursor:pointer;font-size:14px;transition:all .18s;line-height:1.5;color:var(--slate);}
+.qopt:hover{border-color:var(--primary);background:var(--primary-light);color:var(--primary);}
+.qopt.correct{border-color:var(--green);background:var(--green-light);color:var(--green);font-weight:600;}
+.qopt.wrong{border-color:var(--red);background:var(--red-light);color:var(--red);}
+.qfb{margin-top:12px;padding:12px 16px;border-radius:9px;font-size:13.5px;display:none;line-height:1.6;}
+.qfb.show{display:block;}
+.qfb.ok{background:var(--green-light);color:var(--green);border:1px solid rgba(43,181,122,0.3);}
+.qfb.fail{background:var(--red-light);color:var(--red);border:1px solid rgba(232,48,106,0.2);}
+
+/* ── PILLS ── */
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0;}
+.pill{padding:5px 13px;border-radius:99px;font-size:12.5px;background:var(--primary-light);border:1px solid rgba(0,142,204,0.2);color:var(--primary);}
+.pill.yellow{background:#fffae0;border-color:rgba(255,177,10,0.3);color:#8a6500;}
+.pill.green{background:var(--green-light);border-color:rgba(43,181,122,0.3);color:var(--green);}
+.pill.orange{background:var(--orange-light);border-color:rgba(255,177,10,0.3);color:#8a5c00;}
+
+/* ── RESIST GRID ── */
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0;}
+.rcard{background:var(--cloud);border:1px solid var(--dorian);border-radius:10px;padding:14px 16px;}
+.rcard .obj{color:var(--primary);font-size:12.5px;font-weight:700;margin-bottom:6px;}
+.rcard .ans{color:var(--light-slate);font-size:13px;line-height:1.6;}
+
+/* ── BUTTONS ── */
+.btn-row{display:flex;gap:10px;margin-top:28px;align-items:center;flex-wrap:wrap;}
+.btn{padding:11px 26px;border-radius:9px;border:none;cursor:pointer;font-family:'Syne',sans-serif;font-weight:700;font-size:13.5px;transition:all .18s;}
+.btn-p{background:var(--primary);color:#fff;}
+.btn-p:hover{background:#0079b0;transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,142,204,0.35);}
+.btn-s{background:var(--white);border:1.5px solid var(--dorian);color:var(--light-slate);}
+.btn-s:hover{border-color:var(--primary);color:var(--primary);}
+
+/* ── STAT GRID ── */
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0;}
+.stat-card{border-radius:12px;padding:18px;text-align:center;}
+.stat-card.blue{background:var(--primary-light);border:1px solid rgba(0,142,204,0.2);}
+.stat-card.yellow{background:#fffae0;border:1px solid rgba(255,226,65,0.4);}
+.stat-card.green{background:var(--green-light);border:1px solid rgba(43,181,122,0.25);}
+.stat-card.orange{background:var(--orange-light);border:1px solid rgba(255,177,10,0.25);}
+.stat-card.red{background:var(--red-light);border:1px solid rgba(232,48,106,0.15);}
+.stat-num{font-size:30px;font-weight:800;font-family:'Syne',sans-serif;}
+.stat-card.blue .stat-num{color:var(--primary);}
+.stat-card.yellow .stat-num{color:#8a6500;}
+.stat-card.green .stat-num{color:var(--green);}
+.stat-card.orange .stat-num{color:#8a5c00;}
+.stat-card.red .stat-num{color:var(--red);}
+.stat-desc{font-size:12px;color:var(--light-slate);margin-top:5px;line-height:1.5;}
+
+/* ── COMPARE ── */
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0;}
+.ccard{border-radius:12px;padding:16px 18px;}
+.ccard.bad{background:var(--red-light);border:1px solid rgba(232,48,106,0.2);}
+.ccard.good{background:var(--green-light);border:1px solid rgba(43,181,122,0.25);}
+.clbl{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+.ccard.bad .clbl{color:var(--red);}
+.ccard.good .clbl{color:var(--green);}
+.cq{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--slate);line-height:1.7;}
+
+/* ── BOOLEAN OPERATORS ── */
+.op-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0;}
+.op-card{background:var(--white);border:1.5px solid var(--dorian);border-radius:12px;padding:14px 10px;text-align:center;transition:all .2s;cursor:default;}
+.op-card:hover{border-color:var(--primary);transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,142,204,0.12);}
+.op-name{font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:600;color:var(--primary);margin-bottom:5px;}
+.op-desc{font-size:11px;color:var(--light-slate);line-height:1.45;margin-bottom:7px;}
+.op-ex{font-family:'JetBrains Mono',monospace;font-size:10px;background:var(--cloud);border-radius:5px;padding:4px 6px;color:var(--onyx);word-break:break-all;border:1px solid var(--dorian);}
+
+/* ── QUERY BUILDER ── */
+.qbuilder{background:var(--cloud);border:1px solid var(--dorian);border-radius:14px;padding:22px;margin:12px 0;}
+.qb-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:16px;color:var(--primary);}
+.qb-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;}
+.qb-lbl{font-size:12px;color:var(--light-slate);min-width:90px;font-weight:500;}
+.qb-inp{background:var(--white);border:1.5px solid var(--dorian);border-radius:8px;padding:9px 12px;color:var(--slate);font-size:13.5px;font-family:'DM Sans',sans-serif;flex:1;min-width:150px;transition:border-color .2s;}
+.qb-inp:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(0,142,204,0.1);}
+.qb-sel{background:var(--white);border:1.5px solid var(--dorian);border-radius:8px;padding:9px 12px;color:var(--slate);font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:border-color .2s;}
+.qb-sel:focus{outline:none;border-color:var(--primary);}
+.qb-out{background:var(--onyx);border-radius:10px;padding:16px 18px;margin-top:14px;}
+.qb-out-lbl{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,0.4);margin-bottom:8px;display:block;}
+.qb-out-txt{font-family:'JetBrains Mono',monospace;font-size:13px;color:#e0eaf8;line-height:1.7;word-break:break-all;}
+.qb-out-txt .kand{color:#4ade80;}
+.qb-out-txt .kor{color:var(--secondary);}
+.qb-out-txt .knot{color:#ff8099;}
+.qb-out-txt .kq{color:var(--orange);}
+.qb-acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;}
+.qbb{padding:9px 18px;border-radius:8px;border:none;cursor:pointer;font-family:'Syne',sans-serif;font-weight:700;font-size:12.5px;transition:all .18s;}
+.qbb.build{background:var(--primary);color:#fff;}
+.qbb.build:hover{background:#0079b0;}
+.qbb.copyq{background:var(--white);border:1.5px solid var(--dorian);color:var(--light-slate);}
+.qbb.copyq:hover{border-color:var(--primary);color:var(--primary);}
+.qbb.clr{background:transparent;border:1.5px solid var(--dorian);color:var(--light-slate);}
+.qbb.clr:hover{border-color:var(--red);color:var(--red);}
+
+/* ── MISSIONS ── */
+.missions{display:flex;flex-direction:column;gap:14px;margin:12px 0;}
+.mission{background:var(--white);border:1px solid var(--dorian);border-radius:12px;padding:18px 20px;box-shadow:0 1px 3px rgba(14,14,44,0.04);}
+.mission-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.mission-num{width:30px;height:30px;border-radius:8px;background:var(--primary);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:13px;color:#fff;flex-shrink:0;}
+.mission-title{font-weight:700;font-size:14.5px;color:var(--onyx);}
+.mission-task{font-size:13.5px;color:var(--light-slate);line-height:1.65;margin-bottom:10px;}
+.mission textarea{width:100%;background:var(--cloud);border:1.5px solid var(--dorian);border-radius:7px;padding:10px 12px;color:var(--slate);font-family:'JetBrains Mono',monospace;font-size:12.5px;resize:none;height:56px;line-height:1.5;transition:border-color .2s;}
+.mission textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(0,142,204,0.1);}
+.m-acts{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap;}
+.chkbtn{padding:7px 16px;background:var(--primary);color:#fff;border:none;border-radius:7px;font-size:12px;font-family:'Syne',sans-serif;font-weight:700;cursor:pointer;transition:all .18s;}
+.chkbtn:hover{background:#0079b0;}
+.ansbtn{padding:7px 16px;background:var(--white);border:1.5px solid var(--dorian);color:var(--light-slate);border-radius:7px;font-size:12px;font-family:'Syne',sans-serif;font-weight:600;cursor:pointer;transition:all .18s;}
+.ansbtn:hover{border-color:var(--orange);color:var(--orange);}
+.mfb{margin-top:8px;padding:9px 14px;border-radius:7px;font-size:13px;line-height:1.55;display:none;}
+.mfb.show{display:block;}
+.mfb.ok{background:var(--green-light);color:var(--green);border:1px solid rgba(43,181,122,0.25);}
+.mfb.warn{background:var(--orange-light);color:#8a5c00;border:1px solid rgba(255,177,10,0.25);}
+.hint-tog{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--light-slate);cursor:pointer;margin-top:8px;transition:color .18s;}
+.hint-tog:hover{color:var(--orange);}
+.hint-body{background:var(--orange-light);border:1px solid rgba(255,177,10,0.25);border-radius:8px;padding:10px 14px;font-size:13px;color:#6b4400;line-height:1.6;margin-top:8px;display:none;}
+.hint-body.show{display:block;}
+
+/* ── SANDBOX ── */
+.sandbox{background:var(--cloud);border:2px dashed var(--dorian);border-radius:14px;padding:22px;margin:12px 0;}
+.sb-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--orange);margin-bottom:5px;}
+.sb-desc{font-size:13px;color:var(--light-slate);margin-bottom:14px;line-height:1.6;}
+.sandbox textarea{width:100%;background:var(--white);border:1.5px solid var(--dorian);border-radius:8px;padding:12px 14px;color:var(--slate);font-family:'JetBrains Mono',monospace;font-size:13px;resize:vertical;min-height:70px;line-height:1.6;transition:border-color .2s;}
+.sandbox textarea:focus{outline:none;border-color:var(--primary);}
+.sb-res{margin-top:10px;padding:10px 14px;border-radius:8px;font-size:13px;line-height:1.6;display:none;}
+.sb-res.show{display:block;}
+.sb-res.ok{background:var(--green-light);border:1px solid rgba(43,181,122,0.25);color:var(--green);}
+.sb-res.wn{background:var(--orange-light);border:1px solid rgba(255,177,10,0.25);color:#7a4f00;}
+.sb-res.info{background:var(--primary-light);border:1px solid rgba(0,142,204,0.2);color:var(--primary);}
+
+/* ── WELCOME ── */
+.w-hero{text-align:center;padding:48px 20px 32px;}
+.w-hero h1{font-size:40px;font-weight:800;line-height:1.15;margin-bottom:14px;color:var(--onyx);}
+.w-hero h1 span{color:var(--primary);}
+.w-hero p{color:var(--light-slate);font-size:17px;max-width:500px;margin:0 auto 32px;line-height:1.75;}
+.w-badge{display:inline-flex;align-items:center;gap:8px;background:var(--secondary);border-radius:99px;padding:6px 18px;font-size:13px;color:var(--onyx);font-weight:700;font-family:'Syne',sans-serif;margin-bottom:22px;}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:640px;margin:0 auto;}
+.mcard{background:var(--white);border:1.5px solid var(--dorian);border-radius:14px;padding:18px 20px;cursor:pointer;transition:all .22s;text-align:left;box-shadow:0 1px 4px rgba(14,14,44,0.06);}
+.mcard:hover{border-color:var(--primary);transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,142,204,0.12);}
+.mcard.feat{border-color:var(--secondary);background:linear-gradient(135deg,#fffde6,#fff);}
+.mcard.feat:hover{border-color:#e6cc00;box-shadow:0 6px 20px rgba(255,226,65,0.2);}
+.mcard.bonus{border-color:rgba(43,181,122,0.4);background:linear-gradient(135deg,var(--green-light),#fff);}
+.mcard.bonus:hover{border-color:var(--green);}
+.mcard-num{font-size:10px;color:var(--primary);font-weight:700;letter-spacing:1px;margin-bottom:7px;text-transform:uppercase;}
+.mcard.feat .mcard-num{color:#8a6500;}
+.mcard.bonus .mcard-num{color:var(--green);}
+.mcard-name{font-size:14.5px;font-weight:700;margin-bottom:3px;font-family:'Syne',sans-serif;color:var(--onyx);}
+.mcard-desc{font-size:12px;color:var(--light-slate);line-height:1.5;}
+.start-btn{display:inline-block;margin-top:28px;padding:14px 44px;background:var(--primary);color:#fff;border-radius:11px;border:none;cursor:pointer;font-family:'Syne',sans-serif;font-weight:800;font-size:15px;transition:all .2s;box-shadow:0 6px 20px rgba(0,142,204,0.3);}
+.start-btn:hover{background:#0079b0;transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,142,204,0.35);}
+
+/* ── CHEAT SHEET MODULE ── */
+.cs-wrap{background:var(--white);}
+.cs-section{margin-bottom:24px;}
+.cs-section-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--primary);border-bottom:2px solid var(--primary);padding-bottom:6px;margin-bottom:14px;}
+.cs-op-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+.cs-op{background:var(--onyx);color:#fff;border-radius:8px;padding:8px 14px;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;}
+.cs-op span{font-size:11px;color:rgba(255,255,255,0.55);display:block;font-family:'DM Sans',sans-serif;font-weight:400;margin-top:2px;}
+.cs-rule{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border-radius:8px;background:var(--cloud);border:1px solid var(--dorian);margin-bottom:7px;font-size:13px;color:var(--slate);line-height:1.5;}
+.cs-rule::before{content:'→';color:var(--primary);font-weight:700;flex-shrink:0;}
+.cs-query{background:var(--onyx);border-radius:8px;padding:10px 14px;margin-bottom:8px;}
+.cs-query-lbl{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,0.4);margin-bottom:5px;display:block;}
+.cs-query-txt{font-family:'JetBrains Mono',monospace;font-size:12px;color:#e0eaf8;line-height:1.6;}
+.cs-tpl{background:var(--cloud);border-left:3px solid var(--primary);padding:10px 14px;border-radius:0 8px 8px 0;margin-bottom:8px;font-size:13px;line-height:1.65;color:var(--slate);}
+.cs-tpl strong{color:var(--onyx);font-size:11px;text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:4px;font-family:'Syne',sans-serif;}
+.cs-week{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.cs-day{background:var(--cloud);border:1px solid var(--dorian);border-radius:10px;padding:12px 14px;text-align:center;}
+.cs-day-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--primary);margin-bottom:6px;}
+.cs-day-task{font-size:12px;color:var(--light-slate);line-height:1.5;}
+.print-btn{display:flex;align-items:center;gap:8px;background:var(--onyx);color:#fff;border:none;border-radius:9px;padding:11px 22px;font-family:'Syne',sans-serif;font-weight:700;font-size:13px;cursor:pointer;transition:all .18s;margin-bottom:16px;}
+.print-btn:hover{background:var(--primary);}
+@media print{
+  .header,.sidebar,.btn-row,.print-btn{display:none!important;}
+  .main{padding:0!important;max-width:100%!important;}
+  .card{box-shadow:none!important;border:1px solid #ddd!important;page-break-inside:avoid;}
+}
+
+/* ── COMPLETION ── */
+.done-wrap{text-align:center;padding:60px 20px;}
+.done-wrap h2{font-size:36px;font-weight:800;margin-bottom:14px;color:var(--onyx);}
+.done-wrap h2 span{color:var(--primary);}
+.done-wrap p{color:var(--light-slate);font-size:16px;max-width:460px;margin:0 auto 28px;line-height:1.75;}
+.trophy{font-size:64px;margin-bottom:20px;display:block;animation:bounce 1.2s infinite alternate;}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+
+/* ── ACTIVE vs PASSIVE SPLIT ── */
+.split-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0;}
+.split-card{border-radius:12px;padding:18px;}
+.split-card.passive{background:var(--primary-light);border:1.5px solid rgba(0,142,204,0.25);}
+.split-card.active{background:var(--cloud);border:1.5px solid var(--dorian);}
+.split-label{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;}
+.split-card.passive .split-label{color:var(--primary);}
+.split-card.active .split-label{color:var(--light-slate);}
+
+/* PAGE ANIM */
+.page{animation:fi .3s ease;}
+@keyframes fi{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.sidebar::-webkit-scrollbar{width:3px;}
+.sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.1);border-radius:99px;}
+
+@media(max-width:760px){
+  .sidebar{display:none;}
+  .main{padding:20px 16px;}
+  .op-grid{grid-template-columns:repeat(3,1fr);}
+  .rgrid,.cgrid,.mgrid,.split-grid,.stat-grid{grid-template-columns:1fr;}
+  .w-hero h1{font-size:28px;}
+  .mod-title{font-size:22px;}
+  .cs-week{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="logo">
+    <div class="logo-icon">🔗</div>
+    <div><span class="logo-text">LinkedIn Recruiter</span><span class="logo-sub">Boolean Edition</span></div>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-label"><span style="color:rgba(255,255,255,0.5)">Прогрес курсу</span><span id="pct">0%</span></div>
+    <div class="prog-bar"><div class="prog-fill" id="pfill" style="width:0%"></div></div>
+  </div>
+  <div class="hbadge" id="hbadge">Старт</div>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sb"></aside>
+  <main class="main" id="main"></main>
+</div>
+<script>
+const M=[
+  {id:'w',   label:'Вступ',                group:null,           bool:false},
+  {id:'m0',  label:'Користь LinkedIn',     group:'ОСНОВИ',       bool:false},
+  {id:'m1',  label:'Профіль рекрутера',    group:null,           bool:false},
+  {id:'m2a', label:'Boolean: теорія',      group:'🔍 BOOLEAN ★', bool:true},
+  {id:'m2b', label:'Boolean: конструктор', group:null,           bool:true},
+  {id:'m2c', label:'Boolean: практика',    group:null,           bool:true},
+  {id:'m2d', label:'Boolean: помилки',     group:null,           bool:true},
+  {id:'m3',  label:'Повідомлення/InMail',  group:'КОМУНІКАЦІЯ',  bool:false},
+  {id:'m4',  label:'LinkedIn Recruiter',   group:'ІНСТРУМЕНТИ',  bool:false},
+  {id:'m5',  label:'Відмови і follow-up',  group:null,           bool:false},
+  {id:'cs',  label:'Шпаргалка рекрутера',  group:'БОНУС 🎁',     bool:false},
+  {id:'done',label:'Фінал 🎉',             group:null,           bool:false},
+];
+let cur=0;
+const done=new Set();
+
+function prog(){
+  const real=M.length-2;
+  const p=Math.round((done.size/real)*100);
+  document.getElementById('pfill').style.width=p+'%';
+  document.getElementById('pct').textContent=p+'%';
+  const b=document.getElementById('hbadge');
+  b.textContent=p===0?'Старт':p<40?'В процесі ✏️':p<80?'Молодець 💪':p<100?'Майже! 🔥':'Зроблено 🏆';
+}
+
+function buildSB(){
+  let h='',lg=null;
+  M.forEach((m,i)=>{
+    if(m.group&&m.group!==lg){h+=`<div class="sb-sect">${m.group}</div>`;lg=m.group;}
+    else if(!m.group)lg=null;
+    const cls=['sb-item',i===cur?'active':'',done.has(i)?'done':'',m.bool?'bool-m':''].filter(Boolean).join(' ');
+    const ic=done.has(i)?'✓':i===0?'★':i===M.length-1?'🎉':i;
+    h+=`<div class="${cls}" onclick="go(${i})"><div class="sbn">${ic}</div><span>${m.label}</span></div>`;
+  });
+  document.getElementById('sb').innerHTML=h;
+}
+
+function go(i){
+  if(cur>0&&cur<M.length-1)done.add(cur);
+  cur=i;prog();buildSB();
+  document.getElementById('main').innerHTML=`<div class="page">${pages[M[i].id]()}</div>`;
+  window.scrollTo(0,0);
+  bind();
+}
+const next=()=>go(Math.min(cur+1,M.length-1));
+const prev=()=>go(Math.max(cur-1,0));
+const nav=(p=true)=>`<div class="btn-row">${p?`<button class="btn btn-s" onclick="prev()">← Назад</button>`:''}<button class="btn btn-p" onclick="next()">Далі →</button></div>`;
+
+function bind(){
+  document.querySelectorAll('.qopt').forEach(o=>{
+    o.addEventListener('click',function(){
+      const qw=this.closest('.quiz-wrap');
+      if(qw.dataset.a)return;
+      qw.dataset.a='1';
+      const ok=this.dataset.c==='1';
+      this.classList.add(ok?'correct':'wrong');
+      if(!ok){const c=qw.querySelector('[data-c="1"]');if(c)c.classList.add('correct');}
+      const fb=qw.querySelector('.qfb');
+      if(fb)fb.classList.add('show',ok?'ok':'fail');
+    });
+  });
+  document.querySelectorAll('.copy-btn').forEach(b=>{
+    b.addEventListener('click',function(){
+      const t=this.closest('.tpl-box')?.querySelector('p')?.innerText||'';
+      navigator.clipboard.writeText(t).catch(()=>{});
+      this.textContent='Скопійовано!';
+      setTimeout(()=>{this.textContent='Копіювати';},2000);
+    });
+  });
+  document.querySelectorAll('.hint-tog').forEach(h=>{
+    h.addEventListener('click',function(){
+      const b=this.nextElementSibling;
+      b.classList.toggle('show');
+      this.textContent=b.classList.contains('show')?'▲ Сховати':'💡 Підказка';
+    });
+  });
+  document.querySelectorAll('.chkbtn').forEach(b=>{
+    b.addEventListener('click',function(){
+      const m=this.closest('.mission');
+      const ta=m.querySelector('textarea');
+      const fb=m.querySelector('.mfb');
+      const kw=(m.dataset.kw||'').split(',').map(k=>k.trim().toLowerCase());
+      const ans=m.dataset.ans||'';
+      const v=ta.value.toLowerCase().trim();
+      if(!v){fb.textContent='Введіть запит у поле.';fb.className='mfb show warn';return;}
+      const hits=kw.filter(k=>k&&v.includes(k));
+      if(hits.length/Math.max(kw.length,1)>=0.6){
+        fb.innerHTML=`✅ Добре! Ключові оператори знайдено.${ans?` Еталон: <code>${ans}</code>`:''}`;
+        fb.className='mfb show ok';
+      } else {
+        fb.innerHTML=`💡 Майже! Підказка: ${kw.slice(0,3).join(', ')}.${ans?` Еталон: <code>${ans}</code>`:''}`;
+        fb.className='mfb show warn';
+      }
+    });
+  });
+  document.querySelectorAll('.ansbtn').forEach(b=>{
+    b.addEventListener('click',function(){
+      const m=this.closest('.mission');
+      const fb=m.querySelector('.mfb');
+      fb.innerHTML=`📋 Еталон: <code>${m.dataset.ans||'—'}</code>`;
+      fb.className='mfb show warn';
+    });
+  });
+  const bb=document.getElementById('qb-build');
+  if(bb)bb.addEventListener('click',buildQ);
+  const bc=document.getElementById('qb-copy');
+  if(bc)bc.addEventListener('click',()=>{
+    const t=document.getElementById('qb-out-txt')?.innerText||'';
+    navigator.clipboard.writeText(t).catch(()=>{});
+    bc.textContent='Скопійовано!';setTimeout(()=>{bc.textContent='Копіювати';},2000);
+  });
+  const bx=document.getElementById('qb-clr');
+  if(bx)bx.addEventListener('click',()=>{
+    ['qb-role','qb-sk','qb-ex','qb-loc'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+    const o=document.getElementById('qb-out-txt');
+    if(o)o.innerHTML='<span style="color:rgba(255,255,255,0.3)">← Натисніть «Побудувати»</span>';
+  });
+  const sbtn=document.getElementById('sb-check');
+  if(sbtn)sbtn.addEventListener('click',sbAnalyze);
+  const pbtn=document.getElementById('print-btn');
+  if(pbtn)pbtn.addEventListener('click',()=>window.print());
+}
+
+function buildQ(){
+  const role=document.getElementById('qb-role')?.value.trim()||'';
+  const sk=document.getElementById('qb-sk')?.value.trim()||'';
+  const ex=document.getElementById('qb-ex')?.value.trim()||'';
+  const loc=document.getElementById('qb-loc')?.value.trim()||'';
+  const qm=document.getElementById('qb-qm')?.value||'auto';
+  if(!role&&!sk){const o=document.getElementById('qb-out-txt');if(o)o.innerHTML='<span style="color:#ff8099">Введіть посаду або навичку.</span>';return;}
+  const q=(s)=>qm==='always'||s.includes(' ')?`"${s}"`:s;
+  let parts=[];
+  if(role){const rs=role.split(/[,;\/]+/).map(r=>r.trim()).filter(Boolean);parts.push(rs.length===1?q(rs[0]):`(${rs.map(q).join(' OR ')})`);}
+  if(sk){const ss=sk.split(/[,;]+/).map(s=>s.trim()).filter(Boolean);parts.push(ss.length===1?`AND ${q(ss[0])}`:`AND (${ss.map(q).join(' OR ')})`);}
+  if(ex){ex.split(/[,;]+/).map(e=>e.trim()).filter(Boolean).forEach(e=>parts.push(`NOT ${e.includes(' ')?`"${e}"`:e}`));}
+  if(loc)parts.push(`AND ${loc.includes(' ')?`"${loc}"`:loc}`);
+  const raw=parts.join(' ');
+  const col=raw.replace(/\bAND\b/g,'<span class="kand">AND</span>').replace(/\bOR\b/g,'<span class="kor">OR</span>').replace(/\bNOT\b/g,'<span class="knot">NOT</span>').replace(/"([^"]+)"/g,'<span class="kq">"$1"</span>');
+  const o=document.getElementById('qb-out-txt');
+  if(o)o.innerHTML=col;
+}
+
+function sbAnalyze(){
+  const v=(document.getElementById('sb-inp')?.value||'').trim().toUpperCase();
+  const r=document.getElementById('sb-res');
+  if(!r)return;
+  if(!v){r.innerHTML='Введіть запит.';r.className='sb-res show info';return;}
+  const hA=v.includes(' AND '),hO=v.includes(' OR '),hN=v.includes(' NOT ');
+  const hQ=(v.match(/"/g)||[]).length>=2,hB=v.includes('(')&&v.includes(')');
+  let sc=0,tips=[];
+  if(hA||hO||hN)sc++;
+  if(hQ)sc++;else tips.push('Беріть фрази з кількох слів у лапки: <code>"фінансовий аналітик"</code>');
+  if(hB)sc++;else if(hO)tips.push('Групуйте OR у дужки: <code>(бухгалтер OR аудитор)</code>');
+  if(hN)sc++;
+  if(!hA&&!hO&&!hN)tips.push('Додайте AND, OR або NOT');
+  const used=[];
+  if(hA)used.push('<strong style="color:var(--green)">AND</strong>');
+  if(hO)used.push('<strong style="color:var(--orange)">OR</strong>');
+  if(hN)used.push('<strong style="color:var(--red)">NOT</strong>');
+  if(hQ)used.push('<strong>лапки</strong>');
+  if(hB)used.push('<strong>дужки</strong>');
+  const us=used.length?`Використано: ${used.join(', ')}.`:'Оператори не знайдено.';
+  const ts=tips.length?`<br><br>💡 Поради:<br>• ${tips.join('<br>• ')}`:'';
+  if(sc>=3){r.innerHTML=`✅ Відмінний запит! ${us}${ts}`;r.className='sb-res show ok';}
+  else if(sc>=1){r.innerHTML=`🔶 Непоганий початок. ${us}${ts}`;r.className='sb-res show wn';}
+  else{r.innerHTML=`ℹ️ ${us}${ts}`;r.className='sb-res show info';}
+}
+
+/* ══════════ PAGES ══════════ */
+const pages={
+
+w:()=>`<div class="w-hero">
+  <div class="w-badge">⭐ Boolean Edition — розширений модуль пошуку</div>
+  <h1>LinkedIn для<br><span>рекрутерів офісу</span></h1>
+  <p>Практичний курс для новачків з акцентом на Boolean-пошук. Конструктор, вправи і шаблони — все в одному.</p>
+  <div class="mgrid">
+    <div class="mcard" onclick="go(1)"><div class="mcard-num">Модуль 0</div><div class="mcard-name">📊 Користь LinkedIn</div><div class="mcard-desc">Статистика, цифри і чому зараз — найкращий момент</div></div>
+    <div class="mcard" onclick="go(2)"><div class="mcard-num">Модуль 1</div><div class="mcard-name">👤 Профіль рекрутера</div><div class="mcard-desc">Як виглядати професійно</div></div>
+    <div class="mcard feat" onclick="go(3)"><div class="mcard-num">Модулі 2A–2D ★</div><div class="mcard-name">🔍 Boolean-пошук</div><div class="mcard-desc">Теорія · Конструктор · Практика · Помилки</div></div>
+    <div class="mcard" onclick="go(7)"><div class="mcard-num">Модуль 3</div><div class="mcard-name">✉️ Повідомлення і InMail</div><div class="mcard-desc">Шаблони, які не ігнорують</div></div>
+    <div class="mcard" onclick="go(8)"><div class="mcard-num">Модуль 4</div><div class="mcard-name">⚙️ LinkedIn Recruiter</div><div class="mcard-desc">Ключові функції платформи</div></div>
+    <div class="mcard" onclick="go(9)"><div class="mcard-num">Модуль 5</div><div class="mcard-name">🔁 Відмови і follow-up</div><div class="mcard-desc">Що робити, коли мовчать</div></div>
+    <div class="mcard bonus" onclick="go(10)"><div class="mcard-num">🎁 Бонус</div><div class="mcard-name">📋 Шпаргалка рекрутера</div><div class="mcard-desc">Все найважливіше на одній сторінці · Друк</div></div>
+  </div>
+  <button class="start-btn" onclick="go(1)">Розпочати навчання →</button>
+</div>`,
+
+m0:()=>`<div class="mod-header">
+  <div class="mod-tag">Модуль 0</div>
+  <div class="mod-title">Користь LinkedIn для рекрутера</div>
+  <div class="mod-desc">Цифри, факти і чому зараз — найкращий момент почати використовувати LinkedIn для офісного підбору.</div>
+</div>
+<div class="card blue-card">
+  <div class="card-title">📊 LinkedIn у цифрах</div>
+  <div class="stat-grid">
+    <div class="stat-card blue"><div class="stat-num">1 млрд+</div><div class="stat-desc">користувачів у 200 країнах світу</div></div>
+    <div class="stat-card yellow"><div class="stat-num">70%</div><div class="stat-desc">кандидатів — пасивні: не шукають, але відкриті</div></div>
+    <div class="stat-card green"><div class="stat-num">×3</div><div class="stat-desc">більше закритих вакансій у рекрутерів з LinkedIn</div></div>
+    <div class="stat-card orange"><div class="stat-num">87%</div><div class="stat-desc">рекрутерів у світі регулярно використовують LinkedIn</div></div>
+    <div class="stat-card blue"><div class="stat-num">49 млн</div><div class="stat-desc">людей щотижня шукають роботу через LinkedIn</div></div>
+    <div class="stat-card green"><div class="stat-num">−30%</div><div class="stat-desc">швидший цикл закриття вакансії порівняно з job-сайтами</div></div>
+  </div>
+</div>
+<div class="card">
+  <div class="card-title">👥 Хто є в LinkedIn — не лише IT</div>
+  <div class="hl"><strong>Офісні спеціалісти складають більшість аудиторії.</strong> LinkedIn давно вийшов за межі технологічних компаній.</div>
+  <table>
+    <tr><th>Категорія</th><th>Частка</th><th>Що це для вас</th></tr>
+    <tr><td>💼 Фінанси та бухгалтерія</td><td style="color:var(--primary);font-weight:700;">14%</td><td>Бухгалтери, аналітики, фінансисти, CFO</td></tr>
+    <tr><td>📣 Маркетинг та комунікації</td><td style="color:var(--primary);font-weight:700;">11%</td><td>SMM, маркетологи, PR, бренд-менеджери</td></tr>
+    <tr><td>🏢 HR та адміністрація</td><td style="color:var(--primary);font-weight:700;">9%</td><td>HR, рекрутери, офіс-менеджери, асистенти</td></tr>
+    <tr><td>⚖️ Юриспруденція</td><td style="color:var(--primary);font-weight:700;">6%</td><td>Юристи, адвокати, compliance-менеджери</td></tr>
+    <tr><td>📦 Операції та логістика</td><td style="color:var(--primary);font-weight:700;">8%</td><td>Операційні менеджери, закупівлі, постачання</td></tr>
+    <tr><td>💻 IT (для порівняння)</td><td style="color:var(--light-slate);">18%</td><td>Так, є — але офісних спеціалістів сумарно більше</td></tr>
+  </table>
+</div>
+<div class="card">
+  <div class="card-title">🎯 Активні vs Пасивні кандидати</div>
+  <div class="split-grid">
+    <div class="split-card active">
+      <div class="split-label">🔎 Активні — 30%</div>
+      <ul class="chk" style="font-size:13px;">
+        <li>Розміщують резюме на job-сайтах</li>
+        <li>Конкурують між собою</li>
+        <li>Доступні всім рекрутерам одразу</li>
+        <li>Часто поспішають через обставини</li>
+      </ul>
+    </div>
+    <div class="split-card passive">
+      <div class="split-label">💎 Пасивні — 70%</div>
+      <ul class="chk" style="font-size:13px;">
+        <li>Працюють, але відкриті до пропозицій</li>
+        <li>Не конкурують з іншими кандидатами</li>
+        <li>Часто найкращі у своїй сфері</li>
+        <li>Доступні ЛИШЕ через прямий контакт</li>
+      </ul>
+    </div>
+  </div>
+  <div class="hl"><strong>Висновок:</strong> job-сайти дають лише 30% ринку. LinkedIn відкриває решту — 70% найкращих спеціалістів, яких ніхто інший не бачить.</div>
+</div>
+<div class="card yellow-card">
+  <div class="card-title">⏰ Чому ЗАРАЗ — найкращий момент</div>
+  <ul class="steps">
+    <li><div class="snum">1</div><div><strong>Ринок змінився:</strong> кандидати рідше оновлюють резюме на job-сайтах — і частіше LinkedIn-профіль. Де вони є — там і потрібно бути.</div></li>
+    <li><div class="snum">2</div><div><strong>Конкуренція ще невисока:</strong> більшість офісних рекрутерів не використовують LinkedIn системно. У вас є шанс обійти перших.</div></li>
+    <li><div class="snum">3</div><div><strong>Кандидати чекають:</strong> кількість українських спеціалістів у LinkedIn зросла на 40%+ — вони є і доступні.</div></li>
+    <li><div class="snum">4</div><div><strong>Boolean множить ефективність:</strong> 1 правильний запит замінює годину ручного перегляду. Навчимось цьому далі.</div></li>
+    <li><div class="snum">5</div><div><strong>Прямий контакт = швидше:</strong> цикл підбору через LinkedIn на 30% коротший, ніж через традиційні канали.</div></li>
+  </ul>
+</div>
+<div class="card">
+  <div class="card-title">💼 Що LinkedIn дає рекрутеру конкретно</div>
+  <div class="rgrid">
+    <div class="rcard"><div class="obj">📂 Безмежна база</div><div class="ans">Мільйони профілів з актуальним досвідом, навичками — всі в одному місці.</div></div>
+    <div class="rcard"><div class="obj">✉️ Прямий контакт</div><div class="ans">Пишете напряму будь-якому спеціалісту — без посередників і очікування.</div></div>
+    <div class="rcard"><div class="obj">🔍 Точний пошук</div><div class="ans">Boolean-запити знаходять людину з конкретними навичками за лічені хвилини.</div></div>
+    <div class="rcard"><div class="obj">💎 Пасивні кандидати</div><div class="ans">Доступ до 70% ринку, яких немає на жодній іншій платформі.</div></div>
+  </div>
+</div>
+<div class="card">
+  <div class="card-title">📋 Тест</div>
+  <div class="quiz-wrap">
+    <div class="quiz-q">Яку головну перевагу дає LinkedIn над традиційними job-сайтами?</div>
+    <div class="quiz-opts">
+      <div class="qopt" data-c="0">Він безкоштовний для всіх функцій</div>
+      <div class="qopt" data-c="0">Там менше кандидатів, але вищої якості</div>
+      <div class="qopt" data-c="1">Доступ до пасивних кандидатів (70% ринку), яких немає на job-сайтах</div>
+      <div class="qopt" data-c="0">Кандидати самі надсилають резюме рекрутерам</div>
+    </div>
+    <div class="qfb ok">✅ Саме так! Job-сайти = 30% ринку. LinkedIn відкриває решту 70%.</div>
+    <div class="qfb fail">❌ Головна перевага — доступ до пасивних кандидатів (70%), яких просто немає на job-сайтах.</div>
+  </div>
+</div>
+${nav(false)}`,
+
+m1:()=>`<div class="mod-header">
+  <div class="mod-tag">Модуль 1</div>
+  <div class="mod-title">Профіль рекрутера: ваша візитка</div>
+  <div class="mod-desc">Перш ніж шукати — подбайте, щоб кандидати хотіли відповісти саме вам.</div>
+</div>
+<div class="card blue-card">
+  <div class="card-title">🖼️ Що кандидат бачить першим</div>
+  <div class="hl">Отримавши повідомлення, кандидат <strong>першим ділом переходить у ваш профіль</strong>. Поганий профіль = ігнорування. Профіль — це 50% успіху.</div>
+  <ul class="steps">
+    <li><div class="snum">1</div><div><strong>Фото:</strong> бізнес-портрет на нейтральному фоні. Усмішка дає +40% відповідей.</div></li>
+    <li><div class="snum">2</div><div><strong>Заголовок:</strong> «Рекрутер | [Компанія] | Вакансії у фінансах, маркетингу, операціях»</div></li>
+    <li><div class="snum">3</div><div><strong>Про мене:</strong> для кого шукаєте + цінність компанії + заклик написати.</div></li>
+    <li><div class="snum">4</div><div><strong>Досвід:</strong> вкажіть відкриті позиції або напрямки пошуку.</div></li>
+    <li><div class="snum">5</div><div><strong>Open to work:</strong> НЕ вмикайте — плутає кандидатів.</div></li>
+  </ul>
+</div>
+<div class="card">
+  <div class="card-title">✍️ Шаблон «Про мене»</div>
+  <div class="tpl-box"><span class="tpl-label">Копіюйте і адаптуйте</span><button class="copy-btn">Копіювати</button>
+    <p>Привіт! Я рекрутер у <em>[Компанія]</em> — ми займаємося <em>[коротко про бізнес]</em>.<br><br>Шукаю спеціалістів у сферах: <em>[маркетинг / фінанси / операції / ...]</em>.<br><br>Якщо цікаво дізнатися більше — запрошую в контакти або пишіть. Відповідаю протягом доби 🙌</p>
+  </div>
+  <div class="warn"><span class="warn-ic">⚠️</span><span>Уникайте кліше: «динамічна компанія», «дружня атмосфера», «конкурентна зарплата» — кандидати вже не реагують на ці слова.</span></div>
+</div>
+<div class="card green-card">
+  <div class="card-title">✅ Чек-лист профілю (зробіть сьогодні)</div>
+  <ul class="chk">
+    <li>Якісне фото (не аватар, не логотип компанії)</li>
+    <li>Заголовок містить конкретні напрямки пошуку</li>
+    <li>«Про мене» написано як від людини до людини</li>
+    <li>Вказані відкриті вакансії або напрямки роботи</li>
+    <li>Є контактна інформація або заклик написати</li>
+    <li>Профіль компанії підключений і оновлений</li>
+  </ul>
+</div>
+<div class="card">
+  <div class="card-title">📋 Тест</div>
+  <div class="quiz-wrap">
+    <div class="quiz-q">Що кандидат робить ПЕРШИМ після отримання вашого повідомлення?</div>
+    <div class="quiz-opts">
+      <div class="qopt" data-c="0">Одразу відповідає</div>
+      <div class="qopt" data-c="1">Переходить у ваш профіль і оцінює його</div>
+      <div class="qopt" data-c="0">Ігнорує всі повідомлення від рекрутерів</div>
+      <div class="qopt" data-c="0">Гуглить назву компанії</div>
+    </div>
+    <div class="qfb ok">✅ Саме так! Профіль — це перше враження. Його якість вирішує відповідь.</div>
+    <div class="qfb fail">❌ Перше — перехід у ваш профіль. Його якість вирішує, чи відповість кандидат.</div>
+  </div>
+</div>
+${nav()}`,
+
+m2a:()=>`<div class="mod-header">
+  <div class="mod-tag yellow">★ Boolean · Частина 1</div>
+  <div class="mod-title">Boolean-пошук: теорія</div>
+  <div class="mod-desc">Вивчаємо логіку пошуку з нуля. Після цього модуля ви зрозумієте кожен оператор.</div>
+</div>
+<div class="card blue-card">
+  <div class="card-title">🤔 Що таке Boolean і навіщо він рекрутеру?</div>
+  <div class="hl"><strong>Boolean — це логічна мова пошуку.</strong> Замість «маркетолог» ви кажете платформі саме кого шукаєте — і отримуєте точні результати замість тисяч нерелевантних.</div>
+  <div class="cgrid">
+    <div class="ccard bad"><div class="clbl">❌ Без Boolean</div><div class="cq">маркетолог<br><br>→ 50 000 результатів<br>→ 80% не підходять<br>→ години на перегляд</div></div>
+    <div class="ccard good"><div class="clbl">✅ З Boolean</div><div class="cq">("маркетолог" OR "marketing manager") AND таргет NOT стажер<br><br>→ ~300 точних результатів<br>→ хвилини на перегляд</div></div>
+  </div>
+</div>
+<div class="card">
+  <div class="card-title">🔧 5 операторів — ваш головний інструмент</div>
+  <div class="op-grid">
+    <div class="op-card"><div class="op-name">AND</div><div class="op-desc">Обидва слова у профілі</div><div class="op-ex">бухгалтер AND Excel</div></div>
+    <div class="op-card"><div class="op-name">OR</div><div class="op-desc">Хоча б одне з двох</div><div class="op-ex">бухгалтер OR аудитор</div></div>
+    <div class="op-card"><div class="op-name">NOT</div><div class="op-desc">Виключає слово</div><div class="op-ex">менеджер NOT стажер</div></div>
+    <div class="op-card"><div class="op-name">"..."</div><div class="op-desc">Точна фраза</div><div class="op-ex">"project manager"</div></div>
+    <div class="op-card"><div class="op-name">( )</div><div class="op-desc">Групує умови</div><div class="op-ex">(HR OR рекрутер) AND Київ</div></div>
+  </div>
+  <div class="warn"><span class="warn-ic">⚠️</span><span>AND, OR, NOT пишіть ВЕЛИКИМИ літерами — LinkedIn чутливий до регістру операторів.</span></div>
+</div>
+<div class="card">
+  <div class="card-title">📐 Структура правильного запиту — 4 кроки</div>
+  <ul class="steps">
+    <li><div class="snum">1</div><div><strong>Посада</strong> — всі варіанти через OR у дужках: <code>("фін. аналітик" OR "financial analyst")</code></div></li>
+    <li><div class="snum">2</div><div><strong>Навички</strong> — AND + варіанти через OR: <code>AND (Excel OR SAP OR 1С)</code></div></li>
+    <li><div class="snum">3</div><div><strong>Виключення</strong> — через NOT: <code>NOT стажер NOT Junior</code></div></li>
+    <li><div class="snum">4</div><div><strong>Місто</strong> — AND в кінці: <code>AND Київ</code></div></li>
+  </ul>
+</div>
+<div class="card">
+  <div class="card-title">📊 Приклади для офісних вакансій</div>
+  <table>
+    <tr><th>Посада</th><th>Готовий запит</th></tr>
+    <tr><td>Фін. аналітик</td><td><code>("фінансовий аналітик" OR "financial analyst") AND (Excel OR SAP) NOT стажер</code></td></tr>
+    <tr><td>HR менеджер</td><td><code>(HR OR рекрутер OR "talent acquisition") AND підбір NOT Junior</code></td></tr>
+    <tr><td>Маркетолог</td><td><code>(маркетолог OR "marketing manager") AND (SMM OR таргет OR digital)</code></td></tr>
+    <tr><td>Юрист</td><td><code>(юрист OR адвокат OR "legal counsel") AND договори NOT практикант</code></td></tr>
+    <tr><td>Офіс-менеджер</td><td><code>("офіс-менеджер" OR "office manager" OR адміністратор) AND документообіг</code></td></tr>
+  </table>
+</div>
+<div class="card">
+  <div class="card-title">📋 Тест 1</div>
+  <div class="quiz-wrap">
+    <div class="quiz-q">Який оператор вимагає наявності ОБОХ слів у профілі одночасно?</div>
+    <div class="quiz-opts">
+      <div class="qopt" data-c="0">OR</div><div class="qopt" data-c="1">AND</div>
+      <div class="qopt" data-c="0">NOT</div><div class="qopt" data-c="0">Лапки</div>
+    </div>
+    <div class="qfb ok">✅ AND — вимагає обох слів у профілі.</div>
+    <div class="qfb fail">❌ AND = обидва слова. OR = хоча б одне. NOT = виключає.</div>
+  </div>
+</div>
+<div class="card">
+  <div class="card-title">📋 Тест 2</div>
+  <div class="quiz-wrap">
+    <div class="quiz-q">Навіщо потрібні лапки у запиті "financial analyst"?</div>
+    <div class="quiz-opts">
+      <div class="qopt" data-c="0">Щоб шукати слова окремо</div>
+      <div class="qopt" data-c="0">Щоб виключити фразу</div>
+      <div class="qopt" data-c="1">Щоб знайти точну фразу, а не слова окремо</div>
+      <div class="qopt" data-c="0">Лапки не мають значення в LinkedIn</div>
+    </div>
+    <div class="qfb ok">✅ Лапки = точна фраза. Без них LinkedIn шукає слова окремо і може видати нерелевантні профілі.</div>
+    <div class="qfb fail">❌ Лапки означають точну фразу. Без них результати непередбачувані.</div>
+  </div>
+</div>
+${nav()}`,
+
+m2b:()=>`<div class="mod-header">
+  <div class="mod-tag yellow">★ Boolean · Частина 2</div>
+  <div class="mod-title">Конструктор Boolean-запитів</div>
+  <div class="mod-desc">Заповніть поля — і отримайте готовий запит для вставки у LinkedIn.</div>
+</div>
+<div class="card blue-card">
+  <div class="card-title">🏗️ Конструктор запиту</div>
+  <div class="qbuilder">
+    <div class="qb-title">Заповніть поля (кілька значень — через кому):</div>
+    <div class="qb-row"><label class="qb-lbl">Посада / роль</label><input class="qb-inp" id="qb-role" placeholder="бухгалтер, accountant, аудитор"/></div>
+    <div class="qb-row"><label class="qb-lbl">Навички</label><input class="qb-inp" id="qb-sk" placeholder="Excel, 1С, SAP, IFRS"/></div>
+    <div class="qb-row"><label class="qb-lbl">Виключити</label><input class="qb-inp" id="qb-ex" placeholder="стажер, Junior, intern"/></div>
+    <div class="qb-row"><label class="qb-lbl">Місто</label><input class="qb-inp" id="qb-loc" placeholder="Київ"/></div>
+    <div class="qb-row"><label class="qb-lbl">Лапки</label><select class="qb-sel" id="qb-qm"><option value="auto">Авто (для фраз з пробілом)</option><option value="always">Завжди</option></select></div>
+    <div class="qb-acts">
+      <button class="qbb build" id="qb-build">⚡ Побудувати запит</button>
+      <button class="qbb copyq" id="qb-copy">Копіювати</button>
+      <button class="qbb clr" id="qb-clr">Очистити</button>
+    </div>
+    <div class="qb-out">
+      <span class="qb-out-lbl">Ваш Boolean-запит:</span>
+      <div class="qb-out-txt" id="qb-out-txt"><span style="color:rgba(255,255,255,0.3)">← Натисніть «Побудувати запит»</span></div>
+    </div>
+  </div>
+  <div class="warn"><span class="warn-ic">💡</span><span>Кілька значень розділяйте комами. Конструктор автоматично з'єднає їх через OR у дужках.</span></div>
+</div>
+<div class="card">
+  <div class="card-title">📚 Готові запити — скопіюйте одразу в LinkedIn</div>
+  <div class="tpl-box"><span class="tpl-label">Фінансовий аналітик · Київ</span><button class="copy-btn">Копіювати</button>
+    <p>("фінансовий аналітик" OR "financial analyst") AND (Excel OR SAP OR IFRS) NOT (стажер OR Junior) AND Київ</p></div>
+  <div class="tpl-box"><span class="tpl-label">HR / Рекрутер</span><button class="copy-btn">Копіювати</button>
+    <p>(HR OR рекрутер OR "HR manager" OR "talent acquisition") AND (підбір OR скринінг) NOT (студент OR практикант)</p></div>
+  <div class="tpl-box"><span class="tpl-label">Маркетолог / Digital</span><button class="copy-btn">Копіювати</button>
+    <p>(маркетолог OR "marketing manager" OR "digital marketer") AND (SMM OR таргет OR Google OR SEO) NOT стажер</p></div>
+  <div class="tpl-box"><span class="tpl-label">Юрист / Legal</span><button class="copy-btn">Копіювати</button>
+    <p>(юрист OR адвокат OR "legal counsel") AND (договори OR compliance OR "корпоративне право") NOT практикант</p></div>
+  <div class="tpl-box"><span class="tpl-label">Офіс-менеджер / Адміністратор</span><button class="copy-btn">Копіювати</button>
+    <p>("офіс-менеджер" OR "office manager" OR адміністратор OR "помічник керівника") AND (документообіг OR закупівлі)</p></div>
+</div>
+<div class="card">
+  <div class="card-title">📋 Тест</div>
+  <div class="quiz-wrap">
+    <div class="quiz-q">Ви шукаєте «бухгалтера» або «аудитора» у Львові, без стажерів. Що правильно?</div>
+    <div class="quiz-opts">
+      <div class="qopt" data-c="0">бухгалтер AND аудитор AND Львів NOT стажер</div>
+      <div class="qopt" data-c="1">(бухгалтер OR аудитор) AND Львів NOT стажер</div>
+      <div class="qopt" data-c="0">"бухгалтер аудитор" NOT стажер Львів</div>
+      <div class="qopt" data-c="0">бухгалтер OR аудитор OR Львів NOT стажер</div>
+    </div>
+    <div class="qfb ok">✅ OR у дужках для варіантів посади. AND для обов'язкових умов. NOT виключає небажане.</div>
+    <div class="qfb fail">❌ AND між двома посадами = людина має бути обома одночасно. Правильно: (бухгалтер OR аудитор) AND Львів NOT стажер.</div>
+  </div>
+</div>
+${nav()}`,
+
+m2c:()=>`<div class="mod-header">
+  <div class="mod-tag yellow">★ Boolean · Частина 3</div>
+  <div class="mod-title">Практика: складіть запит самостійно</div>
+  <div class="mod-desc">Лише через практику Boolean стає вашим інструментом. 5 завдань + вільний тренажер.</div>
+</div>
+<div class="card">
+  <div class="card-title">🎯 5 практичних завдань</div>
+  <div class="missions">
+    <div class="mission" data-kw="or,not,excel,бухгалтер,accountant" data-ans='(бухгалтер OR accountant) AND Excel NOT стажер'>
+      <div class="mission-head"><div class="mission-num">1</div><div class="mission-title">Бухгалтер з Excel, без стажерів</div></div>
+      <div class="mission-task">Складіть запит: бухгалтер або «accountant» + Excel. Виключіть стажерів.</div>
+      <textarea placeholder="Введіть ваш Boolean-запит..."></textarea>
+      <div class="m-acts"><button class="chkbtn">✓ Перевірити</button><button class="ansbtn">Показати відповідь</button></div>
+      <div class="mfb"></div>
+      <span class="hint-tog">💡 Підказка</span>
+      <div class="hint-body">OR для двох назв у дужках, AND для навички, NOT для виключення.</div>
+    </div>
+    <div class="mission" data-kw="or,and,marketing,smm,маркетолог,таргет" data-ans='("маркетолог" OR "marketing manager") AND (SMM OR таргет OR контент)'>
+      <div class="mission-head"><div class="mission-num">2</div><div class="mission-title">Маркетолог з digital-навичками</div></div>
+      <div class="mission-task">Маркетолог або «marketing manager» → SMM, таргет або контент.</div>
+      <textarea placeholder="Введіть ваш Boolean-запит..."></textarea>
+      <div class="m-acts"><button class="chkbtn">✓ Перевірити</button><button class="ansbtn">Показати відповідь</button></div>
+      <div class="mfb"></div>
+      <span class="hint-tog">💡 Підказка</span>
+      <div class="hint-body">Назви посади в одних дужках (OR). Навички в окремих дужках (OR). З'єднайте через AND.</div>
+    </div>
+    <div class="mission" data-kw="or,and,not,hr,рекрутер,підбір,junior" data-ans='(HR OR рекрутер OR "talent acquisition") AND підбір NOT (Junior OR студент)'>
+      <div class="mission-head"><div class="mission-num">3</div><div class="mission-title">Досвідчений HR-рекрутер</div></div>
+      <div class="mission-task">HR, рекрутер або «talent acquisition» з досвідом підбору. Виключіть Junior і студентів.</div>
+      <textarea placeholder="Введіть ваш Boolean-запит..."></textarea>
+      <div class="m-acts"><button class="chkbtn">✓ Перевірити</button><button class="ansbtn">Показати відповідь</button></div>
+      <div class="mfb"></div>
+      <span class="hint-tog">💡 Підказка</span>
+      <div class="hint-body">Три назви через OR у дужках. AND + навичка. NOT з двома виключеннями у дужках.</div>
+    </div>
+    <div class="mission" data-kw="юрист,legal,договори,and,or,київ" data-ans='(юрист OR "legal counsel" OR адвокат) AND (договори OR compliance) AND Київ NOT практикант'>
+      <div class="mission-head"><div class="mission-num">4</div><div class="mission-title">Юрист у Києві, без практикантів</div></div>
+      <div class="mission-task">Юрист / legal counsel / адвокат → договори або compliance → Київ → без практикантів.</div>
+      <textarea placeholder="Введіть ваш Boolean-запит..."></textarea>
+      <div class="m-acts"><button class="chkbtn">✓ Перевірити</button><button class="ansbtn">Показати відповідь</button></div>
+      <div class="mfb"></div>
+      <span class="hint-tog">💡 Підказка</span>
+      <div class="hint-body">(посади) AND (навички) AND місто NOT виключення — три блоки.</div>
+    </div>
+    <div class="mission" data-kw="or,and,фінансовий,аналітик,excel,sap,харків" data-ans='("фінансовий аналітик" OR "financial analyst") AND (Excel OR SAP OR IFRS) NOT (стажер OR Junior) AND Харків'>
+      <div class="mission-head"><div class="mission-num">5</div><div class="mission-title">Фінансовий аналітик у Харкові</div></div>
+      <div class="mission-task">Фін. аналітик (укр. і англ.) → Excel, SAP або IFRS → Харків → без стажерів і Junior.</div>
+      <textarea placeholder="Введіть ваш Boolean-запит..."></textarea>
+      <div class="m-acts"><button class="chkbtn">✓ Перевірити</button><button class="ansbtn">Показати відповідь</button></div>
+      <div class="mfb"></div>
+      <span class="hint-tog">💡 Підказка</span>
+      <div class="hint-body">Складна фраза у лапках + OR. AND для навичок у дужках. AND місто. NOT двох виключень у дужках.</div>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="card-title">🧪 Вільний тренажер — аналіз вашого запиту</div>
+  <div class="sandbox">
+    <div class="sb-title">Аналізатор Boolean-запиту</div>
+    <div class="sb-desc">Введіть будь-який запит і отримайте миттєвий аналіз: які оператори є і що можна покращити.</div>
+    <textarea id="sb-inp" placeholder='Наприклад: (маркетолог OR "marketing manager") AND SMM NOT стажер'></textarea>
+    <div style="margin-top:10px;"><button class="qbb build" id="sb-check">🔍 Проаналізувати</button></div>
+    <div class="sb-res" id="sb-res"></div>
+  </div>
+</div>
+<div class="card">
+  <div class="card-title">📋 Тест модуля</div>
+  <div class="quiz-wrap">
+    <div class="quiz-q">Який запит НАЙТОЧНІШЕ знайде досвідченого маркетолога з таргетингом?</div>
+    <div class="quiz-opts">
+      <div class="qopt" data-c="0">маркетолог таргет</div>
+      <div class="qopt" data-c="0">маркетолог AND таргет OR стажер</div>
+      <div class="qopt" data-c="1">(маркетолог OR "marketing manager") AND таргет NOT стажер</div>
+      <div class="qopt" data-c="0">"маркетолог таргет" NOT стажер</div>
+    </div>
+    <div class="qfb ok">✅ Дужки для OR-варіантів + AND для навички + NOT — ідеальна структура.</div>
+    <div class="qfb fail">❌ Правильно: (маркетолог OR "marketing manager") AND таргет NOT стажер.</div>
+  </div>
+</div>
+${nav()}`,
+
+m2d:()=>`<div class="mod-header">
+  <div class="mod-tag yellow">★ Boolean · Частина 4</div>
+  <div class="mod-title">Типові помилки у Boolean-пошуку</div>
+  <div class="mod-desc">5 помилок, які роблять навіть досвідчені рекрутери. Вивчіть — і уникніть з першого разу.</div>
+</div>
+<div class="card">
+  <div class="card-title">❌ Помилка 1: AND замість OR для варіантів посади</div>
+  <div class="cgrid">
+    <div class="ccard bad"><div class="clbl">❌ Неправильно</div><div class="cq">бухгалтер AND accountant<br><br>Знайде лише тих, хто написав ОБИДВА слова в профілі</div></div>
+    <div class="ccard good"><div class="clbl">✅ Правильно</div><div class="cq">бухгалтер OR accountant<br><br>Знайде всіх, хто написав хоча б одне зі слів</div></div>
+  </div>
+  <div class="hl"><strong>Правило:</strong> варіанти однієї посади → завжди через <strong>OR</strong>, не AND.</div>
+</div>
+<div class="card">
+  <div class="card-title">❌ Помилка 2: OR без дужок</div>
+  <div class="cgrid">
+    <div class="ccard bad"><div class="clbl">❌ Неправильно</div><div class="cq">бухгалтер OR аудитор AND Excel<br><br>LinkedIn читає: бухгалтер OR (аудитор AND Excel) — логіка зламана</div></div>
+    <div class="ccard good"><div class="clbl">✅ Правильно</div><div class="cq">(бухгалтер OR аудитор) AND Excel<br><br>Дужки чітко визначають порядок операцій</div></div>
+  </div>
+  <div class="hl"><strong>Правило:</strong> OR — завжди в <strong>дужках</strong> перед AND.</div>
+</div>
+<div class="card">
+  <div class="card-title">❌ Помилка 3: Фраза без лапок</div>
+  <div class="cgrid">
+    <div class="ccard bad"><div class="clbl">❌ Неправильно</div><div class="cq">фінансовий аналітик AND Excel<br><br>Знаходить «фінансовий директор» і «аналітик даних» — нерелевантно</div></div>
+    <div class="ccard good"><div class="clbl">✅ Правильно</div><div class="cq">"фінансовий аналітик" AND Excel<br><br>Шукає саме цю фразу як єдине ціле</div></div>
+  </div>
+  <div class="hl"><strong>Правило:</strong> фрази з 2+ слів → у <strong>лапках</strong>.</div>
+</div>
+<div class="card">
+  <div class="card-title">❌ Помилка 4: Малі літери операторів</div>
+  <div class="cgrid">
+    <div class="ccard bad"><div class="clbl">❌ Неправильно</div><div class="cq">маркетолог and smm not стажер<br><br>LinkedIn може не розпізнати оператори — знайде більше зайвого</div></div>
+    <div class="ccard good"><div class="clbl">✅ Правильно</div><div class="cq">маркетолог AND SMM NOT стажер<br><br>AND, OR, NOT — тільки ВЕЛИКИМИ літерами</div></div>
+  </div>
+  <div class="hl"><strong>Правило:</strong> AND, OR, NOT → лише <strong>ВЕЛИКИМИ</strong>.</div>
+</div>
+<div class="card">
+  <div class="card-title">❌ Помилка 5: Занадто вузько або занадто широко</div>
+  <ul class="steps">
+    <li><div class="snum">⚠️</div><div><strong>Занадто вузько:</strong> 10 умов одночасно → 3 результати, всі вже зайняті.</div></li>
+    <li><div class="snum">⚠️</div><div><strong>Занадто широко:</strong> одне слово → 100 000 результатів, 90% не підходять.</div></li>
+    <li><div class="snum">✅</div><div><strong>Оптимально:</strong> посада (OR) + 1–2 навички + місто + 1–2 виключення → <strong>100–500 результатів</strong>.</div></li>
+  </ul>
+</div>
+<div class="card green-card">
+  <div class="card-title">✅ Золоті правила Boolean</div>
+  <ul class="chk">
+    <li>Варіанти посади → <strong>OR</strong> у дужках</li>
+    <li>Фрази з 2+ слів → у <strong>лапках</strong></li>
+    <li>OR-групи → у <strong>дужках</strong> перед AND</li>
+    <li>AND, OR, NOT → тільки <strong>ВЕЛИКИМИ</strong></li>
+    <li>Ціль: <strong>100–500 результатів</strong> (не 10 і не 50 000)</li>
+    <li>Тестуйте запит, вносьте правки — це нормальний процес</li>
+  </ul>
+</div>
+<div class="card">
+  <div class="card-title">📋 Тест: знайдіть помилку</div>
+  <div class="quiz-wrap">
+    <div class="quiz-q">У запиті <code>юрист AND адвокат OR договори NOT практикант</code> — яка головна помилка?</div>
+    <div class="quiz-opts">
+      <div class="qopt" data-c="0">AND треба замінити на OR</div>
+      <div class="qopt" data-c="0">NOT треба прибрати</div>
+      <div class="qopt" data-c="1">OR-частина не в дужках — логіка неправильна</div>
+      <div class="qopt" data-c="0">«практикант» треба брати в лапки</div>
+    </div>
+    <div class="qfb ok">✅ Правильно: <code>(юрист OR адвокат) AND договори NOT практикант</code>.</div>
+    <div class="qfb fail">❌ Правильно: <code>(юрист OR адвокат) AND договори NOT практикант</code>. Дужки задають пріоритет.</div>
+  </div>
+</div>
+${nav()}`,
+
+m3:()=>`<div class="mod-header">
+  <div class="mod-tag">Модуль 3</div>
+  <div class="mod-title">Повідомлення та InMail</div>
+  <div class="mod-desc">Знайти кандидата — половина справи. Написати так, щоб він відповів — інша.</div>
+</div>
+<div class="card">
+  <div class="card-title">❌ Чому ігнорують — 5 типових помилок</div>
+  <ul class="chk">
+    <li>«Вас зацікавить наша вакансія» — безособово і без деталей</li>
+    <li>Надто довге повідомлення (5+ речень — не читають)</li>
+    <li>Немає конкретної причини, чому написали саме цій людині</li>
+    <li>Немає чіткого наступного кроку (що зробити кандидату?)</li>
+    <li>Копіпаст вимог з вакансії замість живої розмови</li>
+  </ul>
+</div>
+<div class="card blue-card">
+  <div class="card-title">✅ Формула ефективного повідомлення</div>
+  <div class="hl"><strong>1. Особисте звернення</strong> → <strong>2. Чому саме ця людина</strong> → <strong>3. Що пропонуєте (коротко)</strong> → <strong>4. Легкий наступний крок</strong></div>
+</div>
+<div class="card">
+  <div class="card-title">✉️ Готові шаблони</div>
+  <div class="tpl-box"><span class="tpl-label">Connection Request (до 300 символів)</span><button class="copy-btn">Копіювати</button>
+    <p>Доброго дня, <em>[Ім'я]</em>! Бачу, що ви займаєтесь <em>[тема з профілю]</em> — саме це в центрі роботи у <em>[компанія]</em>. Хочу розповісти про можливість. Можна написати?</p></div>
+  <div class="tpl-box"><span class="tpl-label">InMail — перше повідомлення</span><button class="copy-btn">Копіювати</button>
+    <p>Доброго дня, <em>[Ім'я]</em>! Звернув(-ла) увагу на ваш досвід у <em>[конкретна навичка]</em> — саме таких спеціалістів ми шукаємо.<br><br>Відкрита позиція <em>[назва]</em> у <em>[компанія]</em>: <em>[1–2 речення про роль]</em>.<br><br>Чи є 15 хвилин для короткого дзвінка цього тижня?</p></div>
+  <div class="tpl-box"><span class="tpl-label">Follow-up (через 5–7 днів)</span><button class="copy-btn">Копіювати</button>
+    <p>Доброго дня, <em>[Ім'я]</em>! Писав(-ла) минулого тижня — хочу переконатись, що повідомлення дійшло. Якщо вакансія не цікавить — скажіть. Якщо є хоч трохи цікавості — залюбки розкажу більше 🙂</p></div>
+  <div class="tpl-box"><span class="tpl-label">Якщо кандидат «не зараз»</span><button class="copy-btn">Копіювати</button>
+    <p>Зрозуміло, дякую за чесність! Залишимось у зв'язку? Якщо з'являться цікаві позиції — напишу. Вдалого дня 🙌</p></div>
+</div>
+<div class="card">
+  <div class="card-title">📏 Орієнтири по довжині</div>
+  <div class="pills">
+    <div class="pill">Connection request: до 300 символів</div>
+    <div class="pill yellow">InMail: 100–200 слів</div>
+    <div class="pill green">Follow-up: 3–4 речення</div>
+  </div>
+</div>
+<div class="card">
+  <div class="card-title">📋 Тест</div>
+  <div class="quiz-wrap">
+    <div class="quiz-q">Чому кандидати ігнорують більшість повідомлень від рекрутерів?</div>
+    <div class="quiz-opts">
+      <div class="qopt" data-c="0">Вони взагалі не заходять у LinkedIn</div>
+      <div class="qopt" data-c="0">Вони вже мають роботу і не зацікавлені</div>
+      <div class="qopt" data-c="1">Повідомлення безособові, шаблонні і без чіткого наступного кроку</div>
+      <div class="qopt" data-c="0">LinkedIn блокує повідомлення від рекрутерів</div>
+    </div>
+    <div class="qfb ok">✅ Персоналізація + конкретний CTA — ключ до відповіді.</div>
+    <div class="qfb fail">❌ Проблема у якості повідомлення, а не в небажанні спілкуватись.</div>
+  </div>
+</div>
+${nav()}`,
+
+m4:()=>`<div class="mod-header">
+  <div class="mod-tag">Модуль 4</div>
+  <div class="mod-title">LinkedIn Recruiter: ключові інструменти</div>
+  <div class="mod-desc">Платний функціонал, який суттєво прискорює пошук. Що варто знати.</div>
+</div>
+<div class="card">
+  <div class="card-title">🆚 Порівняння тарифів</div>
+  <table>
+    <tr><th>Функція</th><th>Безкоштовний</th><th>Recruiter Lite</th><th>Recruiter</th></tr>
+    <tr><td>Пошук профілів</td><td>~100/міс</td><td>Необмежено</td><td>Необмежено</td></tr>
+    <tr><td>InMail credits</td><td>❌</td><td>30/міс</td><td>150/міс</td></tr>
+    <tr><td>Розширені фільтри</td><td>5</td><td>20+</td><td>40+</td></tr>
+    <tr><td>Збережені пошуки</td><td>3</td><td>10</td><td>50</td></tr>
+    <tr><td>Проекти / Pipeline</td><td>❌</td><td>✅</td><td>✅</td></tr>
+    <tr><td>Командна робота</td><td>❌</td><td>❌</td><td>✅</td></tr>
+  </table>
+</div>
+<div class="card blue-card">
+  <div class="card-title">⭐ Топ-5 функцій</div>
+  <ul class="steps">
+    <li><div class="snum">1</div><div><strong>Spotlight:</strong> «Відкриті до роботи» або «Змінили роботу за рік» — найтепліші кандидати одним кліком.</div></li>
+    <li><div class="snum">2</div><div><strong>Проекти:</strong> зберігайте кандидатів по вакансіях, пишіть нотатки, відстежуйте статус.</div></li>
+    <li><div class="snum">3</div><div><strong>Збережені пошуки:</strong> LinkedIn сам сповіщає про нових кандидатів за вашими критеріями.</div></li>
+    <li><div class="snum">4</div><div><strong>InMail аналітика:</strong> бачите, які повідомлення мають кращу відповідь.</div></li>
+    <li><div class="snum">5</div><div><strong>Теги і нотатки:</strong> «перспективний», «повторний контакт», «відмовив» — не губіть кандидатів.</div></li>
+  </ul>
+</div>
+<div class="card green-card">
+  <div class="card-title">💡 Лайфхак без Recruiter</div>
+  <div class="hl green">Фільтр <strong>#OpenToWork</strong> або зелена рамка на фото профілю. Ці кандидати відповідають у <strong>2 рази частіше</strong> — і доступні безкоштовно.</div>
+</div>
+<div class="card">
+  <div class="card-title">📅 Щотижневий ритм рекрутера</div>
+  <div class="pills">
+    <div class="pill">Пн: новий пошук + 10–15 запитів</div>
+    <div class="pill yellow">Ср: follow-up на мовчання</div>
+    <div class="pill green">Пт: оновлення статусів у проектах</div>
+  </div>
+  <div class="warn"><span class="warn-ic">💡</span><span>Постійність важливіша за обсяг. 10 якісних контактів на тиждень = 40+ на місяць = стабільний пайплайн.</span></div>
+</div>
+<div class="card">
+  <div class="card-title">📋 Тест</div>
+  <div class="quiz-wrap">
+    <div class="quiz-q">Яка функція автоматично сповіщає про нових кандидатів за вашими критеріями?</div>
+    <div class="quiz-opts">
+      <div class="qopt" data-c="0">InMail credits</div>
+      <div class="qopt" data-c="1">Збережені пошуки (Saved Searches)</div>
+      <div class="qopt" data-c="0">Spotlight фільтри</div>
+      <div class="qopt" data-c="0">Командна робота</div>
+    </div>
+    <div class="qfb ok">✅ Збережені пошуки — один з найцінніших інструментів!</div>
+    <div class="qfb fail">❌ Збережені пошуки автоматично сповіщають про нових кандидатів.</div>
+  </div>
+</div>
+${nav()}`,
+
+m5:()=>`<div class="mod-header">
+  <div class="mod-tag">Модуль 5</div>
+  <div class="mod-title">Робота з відмовами та мовчанням</div>
+  <div class="mod-desc">Відмова — не кінець розмови. Навчимось реагувати правильно.</div>
+</div>
+<div class="card blue-card">
+  <div class="card-title">😶 Кандидат мовчить — план дій</div>
+  <div class="hl"><strong>Мовчання ≠ відмова.</strong> 1–2 follow-up — нормальна практика. 3+ — спам.</div>
+  <ul class="steps">
+    <li><div class="snum">1</div><div>Через 5–7 днів: легкий follow-up без претензій.</div></li>
+    <li><div class="snum">2</div><div>Через 2 тижні: якщо є нова інформація — можна ще раз.</div></li>
+    <li><div class="snum">3</div><div>Після 3-го мовчання: «Холодний пайплайн», повернутись через 3–6 місяців.</div></li>
+  </ul>
+</div>
+<div class="card">
+  <div class="card-title">🙅 Кандидат відмовив — що відповісти?</div>
+  <div class="rgrid">
+    <div class="rcard"><div class="obj">«Влаштовує поточне місце»</div><div class="ans">Чудово! Залишимось у зв'язку? Якщо щось зміниться — я напишу.</div></div>
+    <div class="rcard"><div class="obj">«Не моя сфера»</div><div class="ans">Зрозуміло! Можете порадити когось зі своєї мережі?</div></div>
+    <div class="rcard"><div class="obj">«Зарплата мала»</div><div class="ans">Дякую за чесність! А яка сума була б справедливою?</div></div>
+    <div class="rcard"><div class="obj">«Немає часу на зміни»</div><div class="ans">Розумію. Можна напишу через 3 місяці?</div></div>
+  </div>
+</div>
+<div class="card green-card">
+  <div class="card-title">🌐 Будуйте мережу — не лише закривайте вакансії</div>
+  <ul class="chk">
+    <li>Відмовивший сьогодні — рекомендатор або кандидат завтра</li>
+    <li>Завжди залишайте позитивне враження після відмови</li>
+    <li>Питайте рекомендації: «Можете порадити когось?»</li>
+    <li>Додавайте в контакти навіть тих, хто відмовив</li>
+  </ul>
+</div>
+<div class="card">
+  <div class="card-title">📋 Тест</div>
+  <div class="quiz-wrap">
+    <div class="quiz-q">Кандидат відмовив і сказав «не цікаво». Що найкраще зробити?</div>
+    <div class="quiz-opts">
+      <div class="qopt" data-c="0">Видалити зі списку назавжди</div>
+      <div class="qopt" data-c="0">Надіслати ще 3–4 повідомлення</div>
+      <div class="qopt" data-c="1">Подякувати, запитати рекомендацію, залишити в базі</div>
+      <div class="qopt" data-c="0">Просити детально пояснити причину</div>
+    </div>
+    <div class="qfb ok">✅ Відмова сьогодні ≠ відмова назавжди. Ставтесь до них як до початку стосунків.</div>
+    <div class="qfb fail">❌ Правильно — подякувати, запитати рекомендацію і залишити в базі.</div>
+  </div>
+</div>
+${nav()}`,
+
+/* ══ BONUS: CHEAT SHEET ══ */
+cs:()=>`<div class="mod-header">
+  <div class="mod-tag green">🎁 Бонус</div>
+  <div class="mod-title">Шпаргалка рекрутера</div>
+  <div class="mod-desc">Все найважливіше на одній сторінці. Роздрукуйте і тримайте під рукою.</div>
+</div>
+
+<div style="margin-bottom:16px;">
+  <button class="print-btn" id="print-btn">🖨️ Роздрукувати шпаргалку</button>
+</div>
+
+<div class="card">
+  <div class="cs-section">
+    <div class="cs-section-title">5 операторів Boolean</div>
+    <div class="cs-op-row">
+      <div class="cs-op" style="background:var(--primary)">AND<span>обидва слова</span></div>
+      <div class="cs-op" style="background:#e67e00">OR<span>хоча б одне</span></div>
+      <div class="cs-op" style="background:var(--red)">NOT<span>виключити</span></div>
+      <div class="cs-op" style="background:var(--onyx)">"..."<span>точна фраза</span></div>
+      <div class="cs-op" style="background:var(--green)">( )<span>групування</span></div>
+    </div>
+  </div>
+
+  <div class="cs-section">
+    <div class="cs-section-title">Золоті правила</div>
+    <div class="cs-rule">Варіанти посади → OR у дужках: <code>(бухгалтер OR accountant)</code></div>
+    <div class="cs-rule">Фрази з 2+ слів → у лапках: <code>"фінансовий аналітик"</code></div>
+    <div class="cs-rule">OR-групи → у дужках перед AND</div>
+    <div class="cs-rule">AND, OR, NOT → тільки ВЕЛИКИМИ літерами</div>
+    <div class="cs-rule">Ціль: 100–500 результатів у пошуку</div>
+  </div>
+
+  <div class="cs-section">
+    <div class="cs-section-title">5 готових Boolean-запитів</div>
+    <div class="cs-query">
+      <span class="cs-query-lbl">💼 Фінансовий аналітик</span>
+      <div class="cs-query-txt">("фінансовий аналітик" OR "financial analyst") AND (Excel OR SAP OR IFRS) NOT (стажер OR Junior)</div>
+    </div>
+    <div class="cs-query">
+      <span class="cs-query-lbl">📣 Маркетолог</span>
+      <div class="cs-query-txt">(маркетолог OR "marketing manager") AND (SMM OR таргет OR digital) NOT стажер</div>
+    </div>
+    <div class="cs-query">
+      <span class="cs-query-lbl">🏢 HR / Рекрутер</span>
+      <div class="cs-query-txt">(HR OR рекрутер OR "talent acquisition") AND підбір NOT (Junior OR студент)</div>
+    </div>
+    <div class="cs-query">
+      <span class="cs-query-lbl">⚖️ Юрист</span>
+      <div class="cs-query-txt">(юрист OR адвокат OR "legal counsel") AND (договори OR compliance) NOT практикант</div>
+    </div>
+    <div class="cs-query">
+      <span class="cs-query-lbl">🏢 Офіс-менеджер</span>
+      <div class="cs-query-txt">("офіс-менеджер" OR "office manager" OR адміністратор) AND документообіг</div>
+    </div>
+  </div>
+
+  <div class="cs-section">
+    <div class="cs-section-title">Шаблони повідомлень</div>
+    <div class="cs-tpl">
+      <strong>Connection Request (до 300 символів)</strong>
+      Доброго дня, [Ім'я]! Бачу, що ви займаєтесь [тема] — саме це в центрі роботи у [компанія]. Хочу розповісти про можливість. Можна написати?
+    </div>
+    <div class="cs-tpl">
+      <strong>InMail — перше повідомлення</strong>
+      Доброго дня, [Ім'я]! Звернув(-ла) увагу на ваш досвід у [навичка] — саме таких шукаємо. Відкрита позиція [назва] у [компанія]: [1–2 речення]. Чи є 15 хвилин цього тижня?
+    </div>
+    <div class="cs-tpl">
+      <strong>Follow-up (через 5–7 днів)</strong>
+      Доброго дня, [Ім'я]! Хочу переконатись, що повідомлення дійшло. Якщо не цікавить — скажіть. Якщо є цікавість — залюбки розкажу більше 🙂
+    </div>
+  </div>
+
+  <div class="cs-section">
+    <div class="cs-section-title">Щотижневий ритм</div>
+    <div class="cs-week">
+      <div class="cs-day"><div class="cs-day-name">Понеділок</div><div class="cs-day-task">Новий пошук Boolean + 10–15 запитів на знайомство</div></div>
+      <div class="cs-day"><div class="cs-day-name">Середа</div><div class="cs-day-task">Follow-up тим, хто не відповів минулого тижня</div></div>
+      <div class="cs-day"><div class="cs-day-name">П'ятниця</div><div class="cs-day-task">Оновлення статусів у проектах + аналіз тижня</div></div>
+    </div>
+  </div>
+
+  <div class="cs-section">
+    <div class="cs-section-title">KPI рекрутера в LinkedIn</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <div style="background:var(--primary-light);border:1px solid rgba(0,142,204,0.2);border-radius:9px;padding:12px 16px;flex:1;min-width:130px;text-align:center;">
+        <div style="font-size:22px;font-weight:800;color:var(--primary);font-family:'Syne',sans-serif;">10–20</div>
+        <div style="font-size:11px;color:var(--light-slate);margin-top:3px;">запитів/тиждень</div>
+      </div>
+      <div style="background:var(--green-light);border:1px solid rgba(43,181,122,0.2);border-radius:9px;padding:12px 16px;flex:1;min-width:130px;text-align:center;">
+        <div style="font-size:22px;font-weight:800;color:var(--green);font-family:'Syne',sans-serif;">20–30%</div>
+        <div style="font-size:11px;color:var(--light-slate);margin-top:3px;">відповідей</div>
+      </div>
+      <div style="background:var(--orange-light);border:1px solid rgba(255,177,10,0.2);border-radius:9px;padding:12px 16px;flex:1;min-width:130px;text-align:center;">
+        <div style="font-size:22px;font-weight:800;color:#8a5c00;font-family:'Syne',sans-serif;">10–15%</div>
+        <div style="font-size:11px;color:var(--light-slate);margin-top:3px;">→ співбесіда</div>
+      </div>
+      <div style="background:var(--cloud);border:1px solid var(--dorian);border-radius:9px;padding:12px 16px;flex:1;min-width:130px;text-align:center;">
+        <div style="font-size:22px;font-weight:800;color:var(--slate);font-family:'Syne',sans-serif;">≤2</div>
+        <div style="font-size:11px;color:var(--light-slate);margin-top:3px;">follow-up max</div>
+      </div>
+    </div>
+  </div>
+</div>
+${nav()}`,
+
+done:()=>`<div class="done-wrap">
+  <span class="trophy">🏆</span>
+  <h2>Курс завершено! <span>Вітаємо!</span></h2>
+  <p>Ви опанували LinkedIn з нуля і особливо Boolean-пошук. Тепер у вас є всі інструменти для ефективного офісного підбору.</p>
+  <div class="card" style="max-width:520px;margin:0 auto 28px;text-align:left;">
+    <div class="card-title">🎯 Ваш план на цей тиждень</div>
+    <ul class="chk">
+      <li>Оновити профіль за чек-листом (Модуль 1)</li>
+      <li>Побудувати 3 Boolean-запити через конструктор (Модуль 2Б)</li>
+      <li>Виконати всі 5 практичних вправ самостійно (Модуль 2В)</li>
+      <li>Відправити 10 персоналізованих запитів (Модуль 3)</li>
+      <li>Налаштувати 1–2 збережені пошуки (Модуль 4)</li>
+      <li>Роздрукувати шпаргалку і тримати під рукою 🎁</li>
+    </ul>
+  </div>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+    <button class="start-btn" onclick="go(0)">На головну 🏠</button>
+    <button class="start-btn" onclick="go(10)" style="background:var(--green);box-shadow:0 6px 20px rgba(43,181,122,0.3);">Шпаргалка 📋</button>
+  </div>
+</div>`
+
+};
+
+buildSB();
+go(0);
+</script>
+</body>
+</html>
